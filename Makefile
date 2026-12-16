@@ -1,19 +1,17 @@
-.SUFFIXES: .cpp .h .o
-
-.cpp.o: 
-	g++ -c $*.cpp
-
-all: robot
+all: bin/main
 
 RoboticArm.o: RoboticArm.cpp RoboticArm.h
+	g++ -c RoboticArm.cpp
 
 main.o: main.cpp RoboticArm.h
+	g++ -c main.cpp
 
-robot: main.o RoboticArm.o
-	g++ -o robot main.o RoboticArm.o
-
-clean:
-	rm -f *.o robot
+bin/main: main.o RoboticArm.o
+	mkdir -p bin
+	g++ -o bin/main main.o RoboticArm.o
 
 test: all
-	./robot
+	./bin/main
+
+clean:
+	rm -rf *.o bin
